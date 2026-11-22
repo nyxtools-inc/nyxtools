@@ -1,0 +1,357 @@
+{
+ "schema": "nyx-order/v1",
+ "kind": "build_order",
+ "preamble": [
+  {
+   "text": "<!-- format template only — record surface is multi-surface (Order / PR / conversation / optional external). -->"
+  },
+  {
+   "text": "# NyxTools:${ProjectName}_BuildOrder"
+  },
+  {
+   "text": "**Last updated**: ${date}\n**Parent ProjectOrder**: `{{RECORD_ROOT}}/active-project/active-${Division}/${ProjectFolder}/NyxTools_${ProjectName}_ProjectOrder.json`"
+  }
+ ],
+ "sections": [
+  {
+   "title": "Document Information",
+   "blocks": [
+    {
+     "table": {
+      "columns": [
+       "Field",
+       "Value"
+      ],
+      "rows": [
+       {
+        "Field": "Status",
+        "Value": "Draft (becomes Active at publication)"
+       },
+       {
+        "Field": "Build owner",
+        "Value": "Root agent under Human supervision; the root directly investigates, implements, verifies, self-reviews, fixes, and determines completion. Every parent lands under the Human's route to NyxGoal; the ProjectOrder Closeout `Human review` column records the Human approval a parent carried"
+       },
+       {
+        "Field": "Build start gate",
+        "Value": "Structure placement merged; P0 complete only when P0 is admitted (no sign-off utterance required)"
+       },
+       {
+        "Field": "Completion target",
+        "Value": "ProjectOrder Progress done"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Purpose (how to achieve it)",
+   "blocks": [
+    {
+     "text": "${build_purpose}"
+    }
+   ]
+  },
+  {
+   "title": "Rules",
+   "blocks": [
+    {
+     "text": "- NyxGoal = (1) all BuildOrder parents implemented (all TC Result/Evidence recorded), (2) final domain parent `P_final` merged with closeout co-rides (Closeout roll-up / TC transcription, `git mv` active-→done-, reference path repair in Project scope, `Progress` → `done`), (3) final NyxGoal confirmation — Workflow ON (package state, Workflow `docs/WORKFLOW.md` §5.1) ⇒ `workflow-standby` executed naming this Project (`archive_moves: none` or `moved` + `nyxgoal_confirmed: true` **recorded by the standby skill run** — the read-only rail wire supplies scan evidence only, never these tokens).\n- **Closeout-in-final (default adopted 2026-08-07; replaces Closeout Compression 2026-07-10):** `P_final`'s PR carries the four closeout co-rides — (1) Closeout roll-up / TC transcription from the evidence surface, (2) `git mv` active-→done-, (3) reference path repair in Project scope, (4) `Progress` → `done` — mixed code+docs by design. The final parent's own Parent Map row is transcribed `Done(PR#<final>)` in that same PR (evidence = the final PR itself); for remote-free local delivery only, the equivalent is the `Done(local)` handoff binding plus the observed exact local merge proof under WORKFLOW §5.20, never a fabricated PR number; the N2 placement grant accepts that done-project head. No dedicated `P_closeout` PR, no `docs/<project>-done` branch, no `almost_done` parking for new projects. A `closeout/` branch, a separate canonical PR, or a separate evidence PR remain forbidden. Route B (standby sweep) is leak repair only. While a BuildOrder still declares a `P_closeout` parent, it may finish as written (legacy). Removing that parent, or any closeout redesign, adopts closeout-in-final. New BuildOrders must not declare `P_closeout`. No Human completion declaration is needed — NyxGoal evidence owns the completion path.\n- **Decision Record (2026-08-07):** axis = Human-pending stalls + PRs per project; floor = mixed final PR grows review diff and archive path renames can conflict with parallel references — mitigated by same-PR reference repair + MQ serialization; ceiling = zero dedicated closeout PRs, zero almost_done parking; counter-evidence = 2026-07-10 rationale (docs-only `P_closeout` kept domain code and archive/docs out of one PR to avoid review+MQ mixing; archive co-ride on `P_final` was explicitly forbidden) superseded by almost_done parking observed 2026-08-07: 2 projects (NyxPiBaseAuditUplift, NyxPiIOSAuditPost124) waiting on a dedicated closeout PR; Human decision 2026-08-07.\n- Keep Canonical Ownership paths and BuildOrder Files in scope aligned. State both sides of any adapter / backend boundary.\n- Synchronize `Status` / `Progress` / Parent Map `Status` / Closeout via evidence in the same PR.\n- When dependency introduction or CI has not started, never describe it as implemented — keep it `Planned` / `not_started` in the Verification Matrix.\n- 1 project = n parent. 1 parent = 1 phase/task = 1 PR. 1 parent = n issue.\n- **P0 admission (2026-09-02):** a separate P0 exists only when every condition holds: (1) a material fact remains unresolved; (2) its answer can change the Parent Map, Files in/out, acceptance, Effect Envelope, dependency order, compatibility, or Stage-2 method; (3) bounded Structure investigation or the first implementation parent cannot close it without bias or irreversible work; (4) a durable pre-code baseline is needed to prevent a wrong writer, wrong contract, or invalid comparison. Otherwise grounding completes during Structure or co-rides the first implementation parent as its first falsifier, and the P0 rows are deleted. A P0 that names no alternative result and changes no sealed choice is forbidden. Record the result in the ProjectOrder Phase Plan (`P0 admission`).\n- **Build/PR verification boundary:** Build runs the sealed first falsifier, the smallest targeted falsifying checks, and every declared local Stage-2 probe. The PR's required checks (CI) are the repository verification; Workflow runs no local gate set. Any relevant mutation after the final review returns through it.\n- **Numeric final-parent binding:** the final parent's Parent Map `Done(PR#<n>)` and the final evidence line `**PR:** #<n>` (or the exact GitHub PR URL) are written in the `workflow-pr` step-6 binding commit. No later commit exists solely to add current PR identity.\n- Re-read the ProjectOrder and this document before starting each parent.\n- Every TC appears **exactly once** in the Parent Map TC column.\n- **Evidence placement (MQ-parallel default — 2026-07-10):**\n  - A domain parent's Files in scope is **domain code + parent-local verification** only. The two shared documents (ProjectOrder / BuildOrder) are written at **Structure placement (pre-Build — `workflow-structure`) and `P_final` closeout co-rides** only; P0 stays zero-mutation (read-only grounding — Parent Map row).\n  - Mid-flight parents record TC Result/Evidence and Parent Map Status in (1) the **PR body Verification table**, or (2) **`evidence/P<n>.json`** in the Project folder beside this BuildOrder, declared in that parent's Parent Map Files in scope (a parent-local ledger, 1 parent = 1 file; `nyx-order/v1` kind `evidence` from `templates/evidence.json`; a placed `evidence/P<n>.md` stays Markdown). `P_final` closeout co-rides transcribe everything into the two documents' TC table / Parent Map / Progress in one pass.\n  - The Order column expresses **logical dependency / start gating**, not mandatory git serialization. When domain files do not intersect, Implement may run in parallel and Merge Queue may run in parallel.\n  - \"No satellite evidence\" = no unbounded growth of side documents. `evidence/P*.json` (or a placed `evidence/P*.md`) is the parent-local ledger this Template defines — it is not a satellite.\n  - **Legacy compatibility:** only when a Project explicitly states \"each parent includes the two shared documents in Files in scope\" does it use the shared-document route (accepting MQ serialization on the same paths). New Projects take the default (Closeout transcription)."
+    }
+   ]
+  },
+  {
+   "title": "Parent Frame Seal",
+   "blocks": [
+    {
+     "text": "Create one row before a parent enters `InProgress`."
+    },
+    {
+     "table": {
+      "columns": [
+       "Parent",
+       "Revision",
+       "intent_ref",
+       "frame_ref",
+       "First falsifier",
+       "Expand only if",
+       "Mid-flight sync / stop rule",
+       "Sealed fields",
+       "Mutable fields",
+       "Seal state"
+      ],
+      "rows": [
+       {
+        "Parent": "P1",
+        "Revision": "r1",
+        "intent_ref": "${intent_refs}",
+        "frame_ref": "`git:<main-side-merge-sha>#P1@r1`",
+        "First falsifier": "${p1_first_falsifier}",
+        "Expand only if": "${p1_expand_only_if}",
+        "Mid-flight sync / stop rule": "${p1_sync_stop_rule}",
+        "Sealed fields": "purpose; invariants; TC/acceptance; Files in/out; order/dependencies; Disposition rows; Effect Envelope; Stage-2 verification",
+        "Mutable fields": "status; implementation notes; verification results; evidence links; typed Execution Addenda",
+        "Seal state": "sealed / incomplete"
+       }
+      ]
+     }
+    },
+    {
+     "text": "`First falsifier` is the one read-only check Build runs before any mutation; `Expand only if` is the admission condition for widening beyond it; `Mid-flight sync / stop rule` names the intersecting change classes that force a base sync or a return to Structure — every other change continues. These three columns are decision-bearing seal content, not telemetry."
+    },
+    {
+     "text": "`frame_ref` names the target main branch's first-parent merge commit that placed the selected parent's sealed revision — the oldest commit of the newest first-parent run in which that parent's Parent Frame Seal row carries the current `Revision` (later edits of the row's mutable text, bookkeeping, or template widening never move it; a Semantic Supersession `r<n+1>` moves it to the merge that placed the new revision). Structure leaves `<main-side-merge-sha>` deferred because the placement merge does not exist yet. Before the parent enters `InProgress`, Build resolves it by walking `git log --first-parent --format=%H <target-main> -- <BuildOrder>` and reading the seal row at each commit (`git show <sha>:<BuildOrder>`) until the row's `Revision` differs (an unplaced revision is reported as `unresolved:frame_revision_unplaced`) — confirms that commit contains the sealed revision, and records the resolved seal row in parent-local evidence; never backfill shared Orders only to resolve the SHA. A semantic change follows ProjectOrder `## Semantic Supersession`: retain the old revision, create `r<n+1>`, invalidate the W2, and replay from a clean W2. An irreversible Disposition row without a declared Stage-2 method leaves the seal `incomplete`."
+    }
+   ]
+  },
+  {
+   "title": "Effect Envelope",
+   "blocks": [
+    {
+     "text": "Derive this table from the ProjectOrder Disposition rows reachable through `frame_ref`; never hand-write numeric effect strength. No Disposition trigger uses exact result `not_triggered — no seven-axis change`."
+    },
+    {
+     "table": {
+      "columns": [
+       "Parent",
+       "Surface",
+       "intent_ref",
+       "capability",
+       "activation",
+       "ownership",
+       "source",
+       "distribution",
+       "compatibility",
+       "user_state",
+       "Stage-2 probe"
+      ],
+      "rows": [
+       {
+        "Parent": "P1",
+        "Surface": "${surface_or_not_triggered}",
+        "intent_ref": "${intent_refs_or_na}",
+        "capability": "${capability_or_na}",
+        "activation": "${activation_or_na}",
+        "ownership": "${ownership_or_na}",
+        "source": "${source_or_na}",
+        "distribution": "${distribution_or_na}",
+        "compatibility": "${compatibility_or_na}",
+        "user_state": "${user_state_or_na}",
+        "Stage-2 probe": "${stage2_probe_or_na}"
+       },
+       {
+        "Parent": "${final_parent}",
+        "Surface": "${project_order_source}",
+        "intent_ref": "${closeout_intent_refs}",
+        "capability": "preserve",
+        "activation": "active",
+        "ownership": "stay",
+        "source": "relocate:${project_order_destination}",
+        "distribution": "unchanged",
+        "compatibility": "unchanged",
+        "user_state": "preserve",
+        "Stage-2 probe": "n/a (record relocation)"
+       },
+       {
+        "Parent": "${final_parent}",
+        "Surface": "${build_order_source}",
+        "intent_ref": "${closeout_intent_refs}",
+        "capability": "preserve",
+        "activation": "active",
+        "ownership": "stay",
+        "source": "relocate:${build_order_destination}",
+        "distribution": "unchanged",
+        "compatibility": "unchanged",
+        "user_state": "preserve",
+        "Stage-2 probe": "n/a (record relocation)"
+       },
+       {
+        "Parent": "${final_parent}",
+        "Surface": "${parent_evidence_source}",
+        "intent_ref": "${closeout_intent_refs}",
+        "capability": "preserve",
+        "activation": "active",
+        "ownership": "stay",
+        "source": "relocate:${parent_evidence_destination}",
+        "distribution": "unchanged",
+        "compatibility": "unchanged",
+        "user_state": "preserve",
+        "Stage-2 probe": "n/a (record relocation)"
+       },
+       {
+        "Parent": "${final_parent}",
+        "Surface": "${capture_source}",
+        "intent_ref": "${closeout_intent_refs}",
+        "capability": "preserve",
+        "activation": "active",
+        "ownership": "stay",
+        "source": "relocate:${capture_destination}",
+        "distribution": "unchanged",
+        "compatibility": "unchanged",
+        "user_state": "preserve",
+        "Stage-2 probe": "n/a (record relocation)"
+       }
+      ]
+     }
+    },
+    {
+     "text": "For P_final, fill the relocation slots from ProjectOrder Disposition rows at Structure placement: one row per actual source path and exact destination, combined Order once, and repeated parent-evidence rows as needed. Remove unused slots. The selected final parent, paths, intent refs and all seven axis values must match the ProjectOrder; the general no-trigger result cannot stand in for planned record moves. Missing authority or mapping is repaired in Structure before Build; a sealed semantic change follows the existing supersession/replay path."
+    },
+    {
+     "text": "Observed Build effects must be within every authorized axis. Exceeding one axis yields `decision: deny`, `status: blocked:intent_effect_exceeds_authority`, and completion path: select a non-dominated candidate inside the envelope or obtain the missing Human intent for only the affected surface."
+    }
+   ]
+  },
+  {
+   "title": "Execution Addenda",
+   "blocks": [
+    {
+     "text": "Addenda are append-only mutable execution detail and never change sealed meaning."
+    },
+    {
+     "table": {
+      "columns": [
+       "ID",
+       "Parent",
+       "Type",
+       "Value / path",
+       "Reason",
+       "Added by / date"
+      ],
+      "rows": [
+       {
+        "ID": "A1",
+        "Parent": "P1",
+        "Type": "coupled_writer / coupled_reader / test / verification_command / evidence_pointer",
+        "Value / path": "${addendum_value}",
+        "Reason": "${addendum_reason}",
+        "Added by / date": "${author_date}"
+       }
+      ]
+     }
+    },
+    {
+     "text": "An addendum may add only a coupled writer, coupled reader, test, verification command, or evidence pointer. A coupled writer/reader is a bounded execution extension recorded only in this table; it does not rewrite the sealed Files in/out and may not introduce an unrelated path. An addendum may not add or change Human authority, Disposition, irreversible effects, TC/acceptance, dependency order, or the Effect Envelope; those require Semantic Supersession."
+    }
+   ]
+  },
+  {
+   "title": "Parent Map",
+   "blocks": [
+    {
+     "table": {
+      "columns": [
+       "Parent",
+       "Purpose",
+       "Files in scope",
+       "Out of scope",
+       "Order",
+       "TC",
+       "Status"
+      ],
+      "rows": [
+       {
+        "Parent": "P0",
+        "Purpose": "Grounding (admitted P0 only — delete this row when `P0 admission = not_admitted`)",
+        "Files in scope": "none (zero mutation)",
+        "Out of scope": "any write",
+        "Order": "—",
+        "TC": "—",
+        "Status": "Planned"
+       },
+       {
+        "Parent": "P1",
+        "Purpose": "${p1_purpose}",
+        "Files in scope": "${p1_files}",
+        "Out of scope": "${p1_out}",
+        "Order": "${p1_order}",
+        "TC": "TC-1",
+        "Status": "Planned"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Exactly one row is the final parent: its Parent cell is `P_final` or `P<n> / P_final` (it exits the Pull Request to `workflow-standby`). Status vocabulary: Planned / InProgress / Done(PR#<n>) — the final parent's status is numeric, written in the binding commit wherever a PR exists. Only remote-free local delivery (WORKFLOW §5.20) uses Done(local), with the committed handoff record and exact landing merge proof instead of a PR identity; the marker alone never proves completion. The final parent's local marker and closeout co-rides bind on the same handoff head, with the observed merge OID recorded after landing without changing that head."
+    }
+   ]
+  },
+  {
+   "title": "Verification Matrix",
+   "blocks": [
+    {
+     "table": {
+      "columns": [
+       "Surface",
+       "Canonical path",
+       "Bootstrap / dependency",
+       "Verification",
+       "CI status"
+      ],
+      "rows": [
+       {
+        "Surface": "${surface_1}",
+        "Canonical path": "`${surface_path_1}`",
+        "Bootstrap / dependency": "${bootstrap_1}",
+        "Verification": "${verification_1}",
+        "CI status": "Planned / not_started"
+       }
+      ]
+     }
+    },
+    {
+     "text": "`Planned / not_started` means not yet started. Never record pass evidence for dependencies or CI that have not been executed."
+    }
+   ]
+  },
+  {
+   "title": "Parents",
+   "blocks": [
+    {
+     "subheading": "P0: Grounding (admitted P0 only)"
+    },
+    {
+     "text": "- Issues:\n  - I0-1 baseline inventory — ${i0_1}\n  - I0-2 RD transcription check (scan for missing entries) — ${i0_2}\n- Exit evidence: this section + ProjectOrder Grounding / Decisions."
+    }
+   ]
+  },
+  {
+   "title": "Risk / Rollback",
+   "blocks": [
+    {
+     "table": {
+      "columns": [
+       "Risk",
+       "Mitigation"
+      ],
+      "rows": [
+       {
+        "Risk": "Accidental write to upstream / origin",
+        "Mitigation": "PI-1. Mutation target is the canon repository only"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Rollback: each parent = revert of its PR + re-run verification."
+    }
+   ]
+  },
+  {
+   "title": "Completion Checklist",
+   "blocks": [
+    {
+     "text": "- [ ] Every TC mapped exactly once in the Parent Map.\n- [ ] Every parent Done; its Human review cell follows the ProjectOrder Closeout `Human review` rule.\n- [ ] ProjectOrder Closeout filled in (Progress = done).\n- [ ] Closeout co-rides (transcription + archive + reference repair + Progress=done) completed on final domain parent `P_final` (zero split closeout PRs).\n- [ ] Final NyxGoal confirmation — Workflow ON: via `workflow-standby` naming this Project (`archive_moves: none` or `moved` + `nyxgoal_confirmed: true`)."
+    }
+   ]
+  }
+ ],
+ "trailer": [
+  {
+   "text": "`Search log: ${search_log}`"
+  },
+  {
+   "text": "end."
+  }
+ ]
+}

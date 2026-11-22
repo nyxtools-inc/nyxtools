@@ -1,0 +1,162 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:nyxtools:ledger:v1",
+ "title": "NyxTools Workflow checkpoint ledger row, nyx-ledger/v1",
+ "description": "One JSON object per line of docs/lv3-backlog/ledger/<Name>.jsonl (one file per Project or N1). Every checkpoint appends one row: a stage's NYX_HANDOFF (docs/WORKFLOW.md §6) with phase did, and a parent's entry at workflow-start with phase will. Keys appear in the order listed in `required`. scripts/ledger.py append writes rows (who from the runtime: PI_SESSION_ID, PI_PROVIDER/PI_MODEL, HERDR_PANE_ID, or explicit flags), check validates them (also: stage and next are nodes of the WORKFLOW §3 nyx-route block other than inline parts; term ids resolve in a given dictionary; no secret-shaped text; rows present at a base revision are unchanged), and render prints the Markdown table, handoff and handon views on stdout. The file is append-only and is never rendered to a committed Markdown file.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "at",
+  "who",
+  "stage",
+  "phase",
+  "project",
+  "parent",
+  "status",
+  "next",
+  "what",
+  "refs",
+  "terms"
+ ],
+ "properties": {
+  "schema": {
+   "const": "nyx-ledger/v1"
+  },
+  "at": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+   "description": "UTC time of the checkpoint"
+  },
+  "who": {
+   "description": "Who acted: an agent's runtime identity, or the Human by a verified quote reference. Never a secret.",
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "host",
+      "session",
+      "model"
+     ],
+     "properties": {
+      "kind": {
+       "const": "agent"
+      },
+      "host": {
+       "type": "string",
+       "description": "pi, or the host named by --host; unknown when the runtime exposes none"
+      },
+      "session": {
+       "type": "string",
+       "description": "PI_SESSION_ID or --session; unknown when absent"
+      },
+      "model": {
+       "type": "string",
+       "description": "PI_PROVIDER/PI_MODEL or --model; unknown when absent"
+      },
+      "pane": {
+       "type": "string",
+       "description": "HERDR_PANE_ID or --pane, when present"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "ref"
+     ],
+     "properties": {
+      "kind": {
+       "const": "human"
+      },
+      "ref": {
+       "type": "string",
+       "description": "source reference of the verified verbatim Human statement"
+      }
+     }
+    }
+   ]
+  },
+  "stage": {
+   "type": "string",
+   "description": "the Workflow Skill at the checkpoint: a node of the WORKFLOW §3 nyx-route block that is not an inline part"
+  },
+  "phase": {
+   "enum": [
+    "will",
+    "did"
+   ],
+   "description": "will = who is about to do what (parent entry); did = what the stage did (its handoff)"
+  },
+  "project": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,159}$",
+   "description": "the Project, or the N1 commission name; equals the ledger file name"
+  },
+  "parent": {
+   "type": "string",
+   "pattern": "^(?:P\\d+|N1|n/a|[A-Za-z0-9][A-Za-z0-9._-]{0,159})$"
+  },
+  "status": {
+   "type": "string",
+   "pattern": "^(?:complete|incomplete|human_pending:P\\d+|blocked:[a-z0-9_:.-]+)$",
+   "description": "the NYX_HANDOFF status"
+  },
+  "next": {
+   "type": "string",
+   "description": "the next stage, terminal, or - when none"
+  },
+  "what": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 500,
+   "description": "one English sentence: what will be done or what was done and its result"
+  },
+  "refs": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^\\S{1,200}$"
+   },
+   "description": "paths, PR numbers (PR#<n>), commits"
+  },
+  "terms": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^\\S{1,200}$"
+   },
+   "description": "ids of the repository's term dictionary"
+  }
+ },
+ "examples": [
+  {
+   "schema": "nyx-ledger/v1",
+   "at": "2026-11-05T00:00:00Z",
+   "who": {
+    "kind": "agent",
+    "host": "pi",
+    "session": "${PI_SESSION_ID}",
+    "model": "${PI_PROVIDER}/${PI_MODEL}",
+    "pane": "${HERDR_PANE_ID}"
+   },
+   "stage": "workflow-build",
+   "phase": "did",
+   "project": "${Name}",
+   "parent": "P1",
+   "status": "complete",
+   "next": "review-selfcheck",
+   "what": "${one_sentence_what_and_result}",
+   "refs": [
+    "${path_or_PR_or_commit}"
+   ],
+   "terms": [
+    "${term_id}"
+   ]
+  }
+ ]
+}
