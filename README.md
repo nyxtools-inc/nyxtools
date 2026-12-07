@@ -2,36 +2,36 @@
 
 [Documentation](docs/README.md) · [日本語のドキュメント](docs/README.md)
 
-NyxTools adds working rules, safety checks and a guided route to the Pi coding agent, so that an agent's work on your repository stays inside what you asked for and stays reviewable. It is three packages, installed together from this repository's Releases:
+NyxTools adds working rules, safety checks for named tools and a guided route to the Pi coding agent, designed to keep an agent's work on your repository inside what you asked for and reviewable. It is three packages, installed together from this repository's Releases:
 
-- **Base** is the launcher and the extensions it loads into Pi: a mode selector, two switchable account profiles, session tools, a structured search tool for the agent, readable copies of your sessions, context and compaction helpers, and the terminal look. Each feature is a member you can turn on or off.
-- **ControlPlane**, while it is on, adds a contract of working rules to the agent's instructions and checks risky shell commands and file writes before they run. Depending on the mode it asks you first, stops the command and offers a safer detour, or backs the files up before it lets the command run.
-- **Workflow**, in a repository that adopted it and while its guidance is on, shows the agent where it stands and the one next step, from the first capture of a request to a reviewed and merged pull request. It ships the Skills and Order templates of that route. It never blocks a command and never runs a step for you.
+- **Base** is the launcher and the extensions it loads into Pi: a mode selector, two switchable account profiles, session tools, a structured search tool for the agent, readable copies of your sessions, context and compaction helpers, and the terminal look. The bundled extension members can be turned on or off.
+- **ControlPlane**, when on and launch conditions are met, adds a contract of working rules to the agent's instructions and checks risky model shell commands and file writes (`bash`, `write`, `edit`) before they run. Depending on the mode it asks you first, stops the command and offers a safer detour, or backs the files up before it lets the command run.
+- **Workflow**, in a repository that adopted it and while its guidance is on, shows the agent where it stands and the one next step, from the first capture of a request to a reviewed and merged pull request. It ships the Skills and Order templates of that route. It never blocks a command and never executes stage scripts or gates directly (on eligible completed transitions it can automatically start one successor agent turn).
 
 ## Newest Release
 
 <!-- block:release-en -->
 
-Newest Release: [`release/20261122-0715d41`](releases/release-20261122-0715d41/README.md). Requirements: Node >=22.19.0, Python >=3.13; tested with Pi 1.6.0.
+Newest Release: [`release/20261207-7ff797f`](releases/release-20261207-7ff797f/README.md). Requirements: Node >=22.19.0, Python >=3.13; tested with Pi 1.8.0.
 
 | Package | Version | Download |
 |:---|:---|:---|
-| Base `@nyxtools-inc/nyxtools-pi` | 1.0.128 | [nyxtools-inc-nyxtools-pi-1.0.128.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261122-0715d41/nyxtools-inc-nyxtools-pi-1.0.128.tgz) |
-| ControlPlane `@nyxtools-inc/nyx-controlplane` | 1.1.67 | [nyxtools-inc-nyx-controlplane-1.1.67.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261122-0715d41/nyxtools-inc-nyx-controlplane-1.1.67.tgz) |
-| Workflow `@nyxtools-inc/nyx-workflow` | 2.1.59 | [nyxtools-inc-nyx-workflow-2.1.59.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261122-0715d41/nyxtools-inc-nyx-workflow-2.1.59.tgz) |
-| Checksums | | [SHA256SUMS](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261122-0715d41/SHA256SUMS) |
+| Base `@nyxtools-inc/nyxtools-pi` | 1.0.162 | [nyxtools-inc-nyxtools-pi-1.0.162.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261207-7ff797f/nyxtools-inc-nyxtools-pi-1.0.162.tgz) |
+| ControlPlane `@nyxtools-inc/nyx-controlplane` | 1.1.89 | [nyxtools-inc-nyx-controlplane-1.1.89.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261207-7ff797f/nyxtools-inc-nyx-controlplane-1.1.89.tgz) |
+| Workflow `@nyxtools-inc/nyx-workflow` | 2.1.74 | [nyxtools-inc-nyx-workflow-2.1.74.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261207-7ff797f/nyxtools-inc-nyx-workflow-2.1.74.tgz) |
+| Checksums | | [SHA256SUMS](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261207-7ff797f/SHA256SUMS) |
 
-Read next: [Release notes](releases/release-20261122-0715d41/notes.md) · [NyxTools. user guide](releases/release-20261122-0715d41/guide/en.md) · [Base — everyday use](releases/release-20261122-0715d41/guide/base/en.md) · [ControlPlane — rules, guards and modes](releases/release-20261122-0715d41/guide/controlplane/en.md) · [Workflow — the route and the navigation card](releases/release-20261122-0715d41/guide/workflow/en.md) · [Skills, templates and documents](releases/release-20261122-0715d41/guide/skills/en.md)
+Read next: [Release notes](releases/release-20261207-7ff797f/notes.md) · [NyxTools. user guide](releases/release-20261207-7ff797f/guide/en.md) · [Base — everyday use](releases/release-20261207-7ff797f/guide/base/en.md) · [ControlPlane — rules, guards and modes](releases/release-20261207-7ff797f/guide/controlplane/en.md) · [Workflow — the route and the navigation card](releases/release-20261207-7ff797f/guide/workflow/en.md) · [Skills, templates and documents](releases/release-20261207-7ff797f/guide/skills/en.md)
 
 ## Quick start
 
 <!-- block:quickstart-en -->
 
-The steps below are copied unchanged from the newest Release's [user guide](releases/release-20261122-0715d41/guide/en.md), which also covers the requirements, completing the dependencies and removal.
+The steps below are copied unchanged from the newest Release's [user guide](releases/release-20261207-7ff797f/guide/en.md), which also covers the requirements, completing the dependencies and removal.
 
-Pi itself is not in these files. Install stock Pi first, so that the `pi` command runs from your `PATH` (see [Pi's website](https://pi.dev/)); the Pi version in the requirements above is the version this Release was tested with.
+Pi itself is not in these files. Install stock Pi first, so that the `pi` command runs from your `PATH` (see [Pi's website](https://pi.dev/)); the Pi version in the requirements above is the version pinned for this Release. The platform records distinguish the versions actually tested.
 
-Download the package files and `SHA256SUMS` from this Release's page into the same directory and check them there by running whichever of these two commands exists on your system:
+Download the three public package files and their matching `SHA256SUMS` from the same storefront Release into one directory and check them there by running whichever of these two commands exists on your system:
 
 ```sh
 shasum -a 256 -c SHA256SUMS
@@ -52,13 +52,13 @@ pi install "$PWD/nyx-controlplane"
 nyx-controlplane/bin/nyx-controlplane install --source "$PWD/nyx-controlplane"
 ```
 
-If you keep the archive's own top directory instead, the packages still install, but the doctors report lookalike warnings such as `warn:controlplane_lookalike`. Extracting into the package-named directories avoids the warnings this layout causes.
+Keep the directory names shown above. If Pi registers a path that resembles a ControlPlane or Workflow package but is not recognized as one, the Base doctor can report `warn:controlplane_lookalike`.
 
-The install places the commands in `$HOME/.local/bin/`; that directory must be on your `PATH`. Check each package with `nyx-pi doctor`, `nyx-workflow doctor` and `nyx-controlplane doctor`. If the Base dependencies cannot be found, `nyx-pi doctor` reports `warn:base_dependencies`. Start a session with `nyx-pi`.
+By default the install places the commands in `$HOME/.local/bin/` (`--bin-dir` and a previously recorded CLI directory apply per package, and `NYX_PI_INSTALL_BIN_DIR` applies to Base only); that directory must be on your `PATH`. Check each package with `nyx-pi doctor`, `nyx-workflow doctor` and `nyx-controlplane doctor`. If the Base dependencies cannot be found, `nyx-pi doctor` reports `warn:base_dependencies`. Start a session with `nyx-pi`.
 
 ## Documentation
 
-This page is in English. The [documentation hub](docs/README.md) lists every page: the user guide, one page for each package, the index of the Skills, templates and documents the packages ship, and the notes of every Release. The guide pages and the Release notes are in English and Japanese; the index links each shipped file as its package ships it, untranslated.
+This page is in English. The [documentation hub](docs/README.md) links to the newest Release's guide, package pages and Skills index. For each Release it also links to the Release page, notes and user guide. The guide pages and the Release notes are in English and Japanese; the index links selected package files in their original language. Markdown copies end with a trademark notice.
 
 ## Report a problem
 
@@ -66,7 +66,7 @@ Open an issue in this repository's Issues.
 
 ## Licence
 
-NyxTools is licensed under the Apache License 2.0. See the `LICENSE` file for its terms, including the disclaimer of warranty and the limitation of liability.
+NyxTools's own code is licensed under the Apache License 2.0. See `LICENSE` for the terms. Redistributed third-party material retains its own terms; see each package's `THIRD_PARTY_NOTICES.md`.
 
 ---
 
