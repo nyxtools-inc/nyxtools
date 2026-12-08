@@ -1,0 +1,162 @@
+{
+ "schema": "nyx-order/v1",
+ "kind": "build_order",
+ "preamble": [
+  {
+   "text": "<!-- N1 BuildOrder template: one light build_order per N1 Fix (WORKFLOW §3 N1 — Fix); no ProjectOrder and no placement PR. -->"
+  },
+  {
+   "text": "# NyxTools:${Name}_N1 BuildOrder"
+  },
+  {
+   "text": "**Last updated**: ${date}\n**Route**: N1 — Fix (`direct-issue`)\n**Capture**: `{{RECORD_ROOT}}/capture/NyxTools_${Name}_Capture.json`"
+  }
+ ],
+ "sections": [
+  {
+   "title": "Document Information",
+   "blocks": [
+    {
+     "table": {
+      "columns": [
+       "Field",
+       "Value"
+      ],
+      "rows": [
+       {
+        "Field": "Route",
+        "Value": "N1 — Fix (`direct-issue`)"
+       },
+       {
+        "Field": "Capture",
+        "Value": "`{{RECORD_ROOT}}/capture/NyxTools_${Name}_Capture.json` — the frame: Acceptance Criteria, Files in scope (enumerable), Out of Scope, active `intent_ref` values"
+       },
+       {
+        "Field": "frame_ref",
+        "Value": "`not_applicable — direct-issue` (the Capture is the frame)"
+       },
+       {
+        "Field": "intent_ref",
+        "Value": "${intent_ref}"
+       },
+       {
+        "Field": "Decision Record",
+        "Value": "${decision_record} (the Capture's single Decision Record when one was adopted; otherwise `—`)"
+       },
+       {
+        "Field": "W2 / branch",
+        "Value": "${w2} / ${branch}"
+       },
+       {
+        "Field": "Path",
+        "Value": "`{{RECORD_ROOT}}/active-project/active-${Division}/${Name}_N1/NyxTools_${Name}_BuildOrder.json`; Build's binding commit moves the `${Name}_N1/` folder to `docs/lv2-done/done-project/done-${Division}/${Name}_N1/`"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Rules",
+   "blocks": [
+    {
+     "text": "- `workflow-structure` (N1 mode) writes this file from the Capture on the N1's W2 and hands off to `workflow-build`; there is no placement PR: it lands with the fix in one PR (WORKFLOW §3 N1 — Fix).\n- `workflow-build` fills § Verification from the Capture's Acceptance Criteria and closes this file in its binding commit (`workflow-build` step 8): the Parent Map Status `Done(merge)`, § Closed (PR `merge`), the move of the Capture to `{{RECORD_ROOT}}/capture/archive/` with both Capture locators of this file rewritten to it, and the move of this folder to the done tree. `workflow-pr` renders the Verification into the PR body and adds no records; `workflow-standby` cleans up.\n- A need beyond the Capture's Files in scope, or a defend-side decision, ends this route: `workflow-structure` converts it to N2 (WORKFLOW §8).\n- Audit, PR-feature and Merge Queue rules stay the repository's; this file adds none."
+    }
+   ]
+  },
+  {
+   "title": "Parent Map",
+   "blocks": [
+    {
+     "table": {
+      "columns": [
+       "Parent",
+       "Purpose",
+       "Files in scope",
+       "Out of scope",
+       "Order",
+       "TC",
+       "Status"
+      ],
+      "rows": [
+       {
+        "Parent": "N1 / P_final",
+        "Purpose": "${purpose}",
+        "Files in scope": "${files_in_scope} (the Capture's Files in scope (enumerable))",
+        "Out of scope": "${out_of_scope}",
+        "Order": "—",
+        "TC": "the Capture's Acceptance Criteria",
+        "Status": "Planned"
+       }
+      ]
+     }
+    },
+    {
+     "text": "One row only: `N1 / P_final` (the Pull Request exits to `workflow-standby`). Status vocabulary: Planned / InProgress / Done(merge) (the merge commit that lands it names the PR; Done(PR#<n>) written under the earlier route stays valid); remote-free local delivery uses Done(local) with its landing proof (WORKFLOW §5.20)."
+    }
+   ]
+  },
+  {
+   "title": "Verification",
+   "blocks": [
+    {
+     "table": {
+      "columns": [
+       "V",
+       "Check",
+       "Class",
+       "Evidence"
+      ],
+      "rows": [
+       {
+        "V": "V-1",
+        "Check": "${acceptance_criterion}",
+        "Class": "Planned / not_started",
+        "Evidence": "—"
+       }
+      ]
+     }
+    },
+    {
+     "text": "One row per Acceptance Criterion, plus the first falsifier. Class: Verified / Next action / Planned / not_started; never record a result that did not run."
+    }
+   ]
+  },
+  {
+   "title": "Closed",
+   "blocks": [
+    {
+     "table": {
+      "columns": [
+       "Field",
+       "Value"
+      ],
+      "rows": [
+       {
+        "Field": "PR",
+        "Value": "merge"
+       },
+       {
+        "Field": "Closed date",
+        "Value": "${closed_date}"
+       },
+       {
+        "Field": "Cross-model audit",
+        "Value": "on the PR (`## Review`; `workflow-pr` § Cross-model audit contract; the repository's rule)"
+       },
+       {
+        "Field": "Residuals",
+        "Value": "none"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "trailer": [
+  {
+   "text": "end."
+  }
+ ]
+}

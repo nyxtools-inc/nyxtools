@@ -5,29 +5,29 @@
 NyxTools adds working rules, safety checks for named tools and a guided route to the Pi coding agent, designed to keep an agent's work on your repository inside what you asked for and reviewable. It is three packages, installed together from this repository's Releases:
 
 - **Base** is the launcher and the extensions it loads into Pi: a mode selector, two switchable account profiles, session tools, a structured search tool for the agent, readable copies of your sessions, context and compaction helpers, and the terminal look. The bundled extension members can be turned on or off.
-- **ControlPlane**, when on and launch conditions are met, adds a contract of working rules to the agent's instructions and checks risky model shell commands and file writes (`bash`, `write`, `edit`) before they run. Depending on the mode it asks you first, stops the command and offers a safer detour, or backs the files up before it lets the command run.
-- **Workflow**, in a repository that adopted it and while its guidance is on, shows the agent where it stands and the one next step, from the first capture of a request to a reviewed and merged pull request. It ships the Skills and Order templates of that route. It never blocks a command and never executes stage scripts or gates directly (on eligible completed transitions it can automatically start one successor agent turn).
+- **ControlPlane**, when on and launch conditions are met, adds a contract of working rules to the agent's instructions and checks risky model shell commands and file writes (`bash`, `write`, `edit`) before they run. Depending on the mode and rules, it can allow the command directly, ask you first, stop the command and offer a safer detour, or back the files up before letting it run.
+- **Workflow**, in a repository that adopted it and while its guidance is on, shows the agent where it stands and the one next step on the handbook route; the package also ships the singleCore route definition, Skills, Order templates and delivery/store helper scripts (supporting reviewed pull requests, local commits, custom protocols, or a terminal Capture exit). Its Pi navigation extension never blocks a command and never executes stage scripts or gates directly (on eligible completed transitions it can automatically start one successor agent turn).
 
 ## Newest Release
 
 <!-- block:release-en -->
 
-Newest Release: [`release/20261207-7ff797f`](releases/release-20261207-7ff797f/README.md). Requirements: Node >=22.19.0, Python >=3.13; tested with Pi 1.8.0.
+Newest Release: [`release/20261208-5f15fe0`](releases/release-20261208-5f15fe0/README.md). Requirements: Node >=22.19.0, Python >=3.13; tested with Pi 1.8.0.
 
 | Package | Version | Download |
 |:---|:---|:---|
-| Base `@nyxtools-inc/nyxtools-pi` | 1.0.162 | [nyxtools-inc-nyxtools-pi-1.0.162.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261207-7ff797f/nyxtools-inc-nyxtools-pi-1.0.162.tgz) |
-| ControlPlane `@nyxtools-inc/nyx-controlplane` | 1.1.89 | [nyxtools-inc-nyx-controlplane-1.1.89.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261207-7ff797f/nyxtools-inc-nyx-controlplane-1.1.89.tgz) |
-| Workflow `@nyxtools-inc/nyx-workflow` | 2.1.74 | [nyxtools-inc-nyx-workflow-2.1.74.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261207-7ff797f/nyxtools-inc-nyx-workflow-2.1.74.tgz) |
-| Checksums | | [SHA256SUMS](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261207-7ff797f/SHA256SUMS) |
+| Base `@nyxtools-inc/nyxtools-pi` | 1.0.166 | [nyxtools-inc-nyxtools-pi-1.0.166.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261208-5f15fe0/nyxtools-inc-nyxtools-pi-1.0.166.tgz) |
+| ControlPlane `@nyxtools-inc/nyx-controlplane` | 1.1.93 | [nyxtools-inc-nyx-controlplane-1.1.93.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261208-5f15fe0/nyxtools-inc-nyx-controlplane-1.1.93.tgz) |
+| Workflow `@nyxtools-inc/nyx-workflow` | 2.1.81 | [nyxtools-inc-nyx-workflow-2.1.81.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261208-5f15fe0/nyxtools-inc-nyx-workflow-2.1.81.tgz) |
+| Checksums | | [SHA256SUMS](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261208-5f15fe0/SHA256SUMS) |
 
-Read next: [Release notes](releases/release-20261207-7ff797f/notes.md) · [NyxTools. user guide](releases/release-20261207-7ff797f/guide/en.md) · [Base — everyday use](releases/release-20261207-7ff797f/guide/base/en.md) · [ControlPlane — rules, guards and modes](releases/release-20261207-7ff797f/guide/controlplane/en.md) · [Workflow — the route and the navigation card](releases/release-20261207-7ff797f/guide/workflow/en.md) · [Skills, templates and documents](releases/release-20261207-7ff797f/guide/skills/en.md)
+Read next: [Release notes](releases/release-20261208-5f15fe0/notes.md) · [NyxTools. user guide](releases/release-20261208-5f15fe0/guide/en.md) · [Base — everyday use](releases/release-20261208-5f15fe0/guide/base/en.md) · [ControlPlane — rules, guards and modes](releases/release-20261208-5f15fe0/guide/controlplane/en.md) · [Workflow — the route and the navigation card](releases/release-20261208-5f15fe0/guide/workflow/en.md) · [Skills, templates and documents](releases/release-20261208-5f15fe0/guide/skills/en.md)
 
 ## Quick start
 
 <!-- block:quickstart-en -->
 
-The steps below are copied unchanged from the newest Release's [user guide](releases/release-20261207-7ff797f/guide/en.md), which also covers the requirements, completing the dependencies and removal.
+The steps below are copied unchanged from the newest Release's [user guide](releases/release-20261208-5f15fe0/guide/en.md), which also covers the requirements, completing the dependencies and removal.
 
 Pi itself is not in these files. Install stock Pi first, so that the `pi` command runs from your `PATH` (see [Pi's website](https://pi.dev/)); the Pi version in the requirements above is the version pinned for this Release. The platform records distinguish the versions actually tested.
 
