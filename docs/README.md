@@ -6,20 +6,21 @@ Choose the guide pages and Release notes for the Release you use. Both are avail
 
 <!-- block:pages -->
 
-## Newest Release · 最新の Release: `release/20261208-5f15fe0`
+## Newest Release · 最新の Release: `release/20261210-aaf8b53`
 
 | English | 日本語 |
 |:---|:---|
-| [Release page: packages, downloads and test record](../releases/release-20261208-5f15fe0/README.md) | [Release のページ：package・ダウンロード・試験の記録](../releases/release-20261208-5f15fe0/README.md) |
-| [Release notes](../releases/release-20261208-5f15fe0/notes.md) | [リリースノート](../releases/release-20261208-5f15fe0/notes.ja.md) |
-| [NyxTools. user guide](../releases/release-20261208-5f15fe0/guide/en.md) | [NyxTools. ユーザーガイド](../releases/release-20261208-5f15fe0/guide/ja.md) |
-| [Base — everyday use](../releases/release-20261208-5f15fe0/guide/base/en.md) | [Base — 日々の使い方](../releases/release-20261208-5f15fe0/guide/base/ja.md) |
-| [ControlPlane — rules, guards and modes](../releases/release-20261208-5f15fe0/guide/controlplane/en.md) | [ControlPlane — 規則・守り・モード](../releases/release-20261208-5f15fe0/guide/controlplane/ja.md) |
-| [Workflow — the route and the navigation card](../releases/release-20261208-5f15fe0/guide/workflow/en.md) | [Workflow — route と案内カード](../releases/release-20261208-5f15fe0/guide/workflow/ja.md) |
-| [Skills, templates and documents](../releases/release-20261208-5f15fe0/guide/skills/en.md) | [skill・template・文書](../releases/release-20261208-5f15fe0/guide/skills/ja.md) |
+| [Release page: packages, downloads and test record](../releases/release-20261210-aaf8b53/README.md) | [Release のページ：package・ダウンロード・試験の記録](../releases/release-20261210-aaf8b53/README.md) |
+| [Release notes](../releases/release-20261210-aaf8b53/notes.md) | [リリースノート](../releases/release-20261210-aaf8b53/notes.ja.md) |
+| [NyxTools. user guide](../releases/release-20261210-aaf8b53/guide/en.md) | [NyxTools. ユーザーガイド](../releases/release-20261210-aaf8b53/guide/ja.md) |
+| [Base — everyday use](../releases/release-20261210-aaf8b53/guide/base/en.md) | [Base — 日々の使い方](../releases/release-20261210-aaf8b53/guide/base/ja.md) |
+| [ControlPlane — rules, guards and modes](../releases/release-20261210-aaf8b53/guide/controlplane/en.md) | [ControlPlane — 規則・守り・モード](../releases/release-20261210-aaf8b53/guide/controlplane/ja.md) |
+| [Workflow — the route and the navigation card](../releases/release-20261210-aaf8b53/guide/workflow/en.md) | [Workflow — route と案内カード](../releases/release-20261210-aaf8b53/guide/workflow/ja.md) |
+| [Skills, templates and documents](../releases/release-20261210-aaf8b53/guide/skills/en.md) | [skill・template・文書](../releases/release-20261210-aaf8b53/guide/skills/ja.md) |
 
 ## All Releases · すべての Release
 
+- [`release/20261210-aaf8b53`](../releases/release-20261210-aaf8b53/README.md): [Release notes](../releases/release-20261210-aaf8b53/notes.md) · [リリースノート](../releases/release-20261210-aaf8b53/notes.ja.md) · [User guide](../releases/release-20261210-aaf8b53/guide/en.md) · [ユーザーガイド](../releases/release-20261210-aaf8b53/guide/ja.md)
 - [`release/20261208-5f15fe0`](../releases/release-20261208-5f15fe0/README.md): [Release notes](../releases/release-20261208-5f15fe0/notes.md) · [リリースノート](../releases/release-20261208-5f15fe0/notes.ja.md) · [User guide](../releases/release-20261208-5f15fe0/guide/en.md) · [ユーザーガイド](../releases/release-20261208-5f15fe0/guide/ja.md)
 - [`release/20261207-7ff797f`](../releases/release-20261207-7ff797f/README.md): [Release notes](../releases/release-20261207-7ff797f/notes.md) · [リリースノート](../releases/release-20261207-7ff797f/notes.ja.md) · [User guide](../releases/release-20261207-7ff797f/guide/en.md) · [ユーザーガイド](../releases/release-20261207-7ff797f/guide/ja.md)
 - [`release/20261122-0715d41`](../releases/release-20261122-0715d41/README.md): [Release notes](../releases/release-20261122-0715d41/notes.md) · [リリースノート](../releases/release-20261122-0715d41/notes.ja.md) · [User guide](../releases/release-20261122-0715d41/guide/en.md) · [ユーザーガイド](../releases/release-20261122-0715d41/guide/ja.md)
