@@ -1,0 +1,171 @@
+{
+ "schema": "nyx-order/v1",
+ "kind": "capture",
+ "preamble": [
+  {
+   "text": "# NyxTools:${ProjectName}_Capture"
+  },
+  {
+   "text": "**Route**: structure / direct-issue (direct-issue keeps the sections its route requires, `workflow-capture` § Capture record)\n**Parent**: ${parent_or_none}\n**Terms**: ${term_ids_or_none}"
+  }
+ ],
+ "sections": [
+  {
+   "title": "Raw Input",
+   "blocks": [
+    {
+     "text": "${raw_input}"
+    }
+   ]
+  },
+  {
+   "title": "Human Intent Ledger",
+   "blocks": [
+    {
+     "table": {
+      "columns": [
+       "ID",
+       "Kind",
+       "Exact clause or span",
+       "Source ref",
+       "Status",
+       "Supersedes"
+      ],
+      "rows": [
+       {
+        "ID": "H1",
+        "Kind": "goal / requirement / constraint / acceptance / authority / correction",
+        "Exact clause or span": "${exact_clause}",
+        "Source ref": "${source_ref}",
+        "Status": "active",
+        "Supersedes": "none"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Intent Projection",
+   "blocks": [
+    {
+     "text": "- ${projection_entry_with_reason}"
+    }
+   ]
+  },
+  {
+   "title": "Meaning Delta",
+   "blocks": [
+    {
+     "table": {
+      "columns": [
+       "Surface",
+       "Intent refs",
+       "Proposed effect",
+       "Delta",
+       "Resolution"
+      ],
+      "rows": [
+       {
+        "Surface": "${surface}",
+        "Intent refs": "${intent_refs}",
+        "Proposed effect": "${proposed_effect}",
+        "Delta": "exact / narrower / wider",
+        "Resolution": "${resolution}"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Candidates",
+   "blocks": [
+    {
+     "text": "- 0 — do not build: ${candidate_0}\n- 1 — ${candidate_1}"
+    }
+   ]
+  },
+  {
+   "title": "Route Decision",
+   "blocks": [
+    {
+     "text": "Applied Lens: ${applied_lens}. Evaluation Axis: ${axis}. Route: ${route}. Alignment: alignment_ref=${alignment_ref}, alignment_scope=${alignment_scope}."
+    }
+   ]
+  },
+  {
+   "title": "Grounding/citations",
+   "blocks": [
+    {
+     "text": "- ${citation}"
+    }
+   ]
+  },
+  {
+   "title": "Acceptance Criteria",
+   "blocks": [
+    {
+     "text": "- AC-1 (${intent_refs}): ${acceptance}"
+    }
+   ]
+  },
+  {
+   "title": "Files in scope (enumerable)",
+   "blocks": [
+    {
+     "text": "- ${path_or_na_for_structure}"
+    }
+   ]
+  },
+  {
+   "title": "Out of Scope",
+   "blocks": [
+    {
+     "text": "- ${out_of_scope}"
+    }
+   ]
+  },
+  {
+   "title": "Unresolved Gaps",
+   "blocks": [
+    {
+     "text": "- ${gap_or_none}"
+    }
+   ]
+  },
+  {
+   "title": "Successor → workflow-structure",
+   "blocks": [
+    {
+     "text": "${successor_note}"
+    }
+   ]
+  },
+  {
+   "title": "Ceiling",
+   "blocks": [
+    {
+     "text": "${ceiling}"
+    }
+   ]
+  },
+  {
+   "title": "Baseline",
+   "blocks": [
+    {
+     "text": "${baseline}"
+    }
+   ]
+  },
+  {
+   "title": "Floor",
+   "blocks": [
+    {
+     "text": "${floor}"
+    }
+   ]
+  }
+ ],
+ "trailer": []
+}

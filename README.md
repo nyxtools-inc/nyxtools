@@ -12,26 +12,26 @@ NyxTools adds working rules, safety checks for named tools and a guided route to
 
 <!-- block:release-en -->
 
-Newest Release: [`release/20261210-aaf8b53`](releases/release-20261210-aaf8b53/README.md). Requirements: Node >=22.19.0, Python >=3.13; tested with Pi 1.9.0.
+Newest Release: [`release/20261212-f6aff53`](releases/release-20261212-f6aff53/README.md). Requirements: Node >=22.19.0, Python >=3.13; tested with Pi 1.10.0.
 
 | Package | Version | Download |
 |:---|:---|:---|
-| Base `@nyxtools-inc/nyxtools-pi` | 1.0.173 | [nyxtools-inc-nyxtools-pi-1.0.173.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261210-aaf8b53/nyxtools-inc-nyxtools-pi-1.0.173.tgz) |
-| ControlPlane `@nyxtools-inc/nyx-controlplane` | 1.1.98 | [nyxtools-inc-nyx-controlplane-1.1.98.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261210-aaf8b53/nyxtools-inc-nyx-controlplane-1.1.98.tgz) |
-| Workflow `@nyxtools-inc/nyx-workflow` | 2.1.91 | [nyxtools-inc-nyx-workflow-2.1.91.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261210-aaf8b53/nyxtools-inc-nyx-workflow-2.1.91.tgz) |
-| Checksums | | [SHA256SUMS](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261210-aaf8b53/SHA256SUMS) |
+| Base `@nyxtools-inc/nyxtools-pi` | 1.0.175 | [nyxtools-inc-nyxtools-pi-1.0.175.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261212-f6aff53/nyxtools-inc-nyxtools-pi-1.0.175.tgz) |
+| ControlPlane `@nyxtools-inc/nyx-controlplane` | 1.1.103 | [nyxtools-inc-nyx-controlplane-1.1.103.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261212-f6aff53/nyxtools-inc-nyx-controlplane-1.1.103.tgz) |
+| Workflow `@nyxtools-inc/nyx-workflow` | 2.1.93 | [nyxtools-inc-nyx-workflow-2.1.93.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261212-f6aff53/nyxtools-inc-nyx-workflow-2.1.93.tgz) |
+| Checksums | | [SHA256SUMS](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261212-f6aff53/SHA256SUMS) |
 
-Read next: [Release notes](releases/release-20261210-aaf8b53/notes.md) · [NyxTools. user guide](releases/release-20261210-aaf8b53/guide/en.md) · [Base — everyday use](releases/release-20261210-aaf8b53/guide/base/en.md) · [ControlPlane — rules, guards and modes](releases/release-20261210-aaf8b53/guide/controlplane/en.md) · [Workflow — the route and the navigation card](releases/release-20261210-aaf8b53/guide/workflow/en.md) · [Skills, templates and documents](releases/release-20261210-aaf8b53/guide/skills/en.md)
+Read next: [Release notes](releases/release-20261212-f6aff53/notes.md) · [NyxTools. user guide](releases/release-20261212-f6aff53/guide/en.md) · [Base — everyday use](releases/release-20261212-f6aff53/guide/base/en.md) · [ControlPlane — rules, guards and modes](releases/release-20261212-f6aff53/guide/controlplane/en.md) · [Workflow — the route and the navigation card](releases/release-20261212-f6aff53/guide/workflow/en.md) · [Skills, templates and documents](releases/release-20261212-f6aff53/guide/skills/en.md)
 
 ## Quick start
 
 <!-- block:quickstart-en -->
 
-The steps below are copied unchanged from the newest Release's [user guide](releases/release-20261210-aaf8b53/guide/en.md), which also covers the requirements, completing the dependencies and removal.
+The steps below are copied unchanged from the newest Release's [user guide](releases/release-20261212-f6aff53/guide/en.md), which also covers the requirements, completing the dependencies and removal.
 
 Pi itself is not in these files. Install stock Pi first, so that the `pi` command runs from your `PATH` (see [Pi's website](https://pi.dev/)); the Pi version in the requirements above is the version pinned for this Release. The platform records distinguish the versions actually tested.
 
-Download the three public package files and their matching `SHA256SUMS` from the same storefront Release into one directory and check them there by running whichever of these two commands exists on your system:
+Once the storefront Release is available, download its three package files and matching `SHA256SUMS` into one directory. Verify them there using whichever of these two commands exists on your system:
 
 ```sh
 shasum -a 256 -c SHA256SUMS
