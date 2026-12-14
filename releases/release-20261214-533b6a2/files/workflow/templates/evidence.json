@@ -1,0 +1,101 @@
+{
+ "schema": "nyx-order/v1",
+ "kind": "evidence",
+ "preamble": [
+  {
+   "text": "# NyxTools:${ProjectName} ${Parent} evidence"
+  },
+  {
+   "text": "**PR:** merge"
+  }
+ ],
+ "sections": [
+  {
+   "title": "Frame",
+   "blocks": [
+    {
+     "table": {
+      "columns": [
+       "Field",
+       "Value"
+      ],
+      "rows": [
+       {
+        "Field": "Parent",
+        "Value": "${Parent}"
+       },
+       {
+        "Field": "Revision",
+        "Value": "r${revision}"
+       },
+       {
+        "Field": "frame_ref",
+        "Value": "`git:${merge_sha}#${Parent}@r${revision}`"
+       },
+       {
+        "Field": "intent_ref",
+        "Value": "${intent_refs}"
+       },
+       {
+        "Field": "Alignment",
+        "Value": "${alignment_ref} — scope ${alignment_scope} (or `not_required — ControlPlane OFF`)"
+       },
+       {
+        "Field": "Status",
+        "Value": "InProgress (written before the first mutation) / Done(merge) (Build's binding commit; the merge commit that lands it names the PR)"
+       },
+       {
+        "Field": "rp_recheck",
+        "Value": "aligned / deviation_reported with deviation:${class}"
+       },
+       {
+        "Field": "Effect Gate",
+        "Value": "effect_gate=${effect_gate}; observed_effects=${observed_effects}; authorized_effects=${authorized_effects}"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Verification",
+   "blocks": [
+    {
+     "table": {
+      "columns": [
+       "V",
+       "Check",
+       "Class",
+       "Evidence"
+      ],
+      "rows": [
+       {
+        "V": "V-1",
+        "Check": "${check}",
+        "Class": "Verified / Likely / Unverified / Next action",
+        "Evidence": "${evidence}"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Review guide",
+   "blocks": [
+    {
+     "text": "- Properties to keep: ${properties_to_keep}\n- Known residuals: ${known_residuals}\n- Boundaries changed: ${boundaries_changed} (for each: the legitimate operation and its prohibited twin, and where both were run; `none` when no boundary changes)\n- Gates added: ${gates_added} (for each: the observed failure class; the condition under which the finding holds; the completion path; the removal target; `none` when no gate or refusal is added)\n- The cross-model audit request carries these lines (`workflow-pr` R4)."
+    }
+   ]
+  },
+  {
+   "title": "Notes",
+   "blocks": [
+    {
+     "text": "- ${note_or_none}"
+    }
+   ]
+  }
+ ],
+ "trailer": []
+}

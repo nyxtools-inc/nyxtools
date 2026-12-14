@@ -1,0 +1,169 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:nyxtools:order:v1",
+ "title": "NyxTools Order and record (ProjectOrder / BuildOrder / Capture / evidence), nyx-order/v1",
+ "description": "A Workflow Order as JSON. Template v2 sections in order; tables are rows keyed by column name. The ControlPlane module controlplane/core/order_json.py and the Workflow module extensions/nyx-workflow/order-json.ts validate it and render the exact Template v2 Markdown in memory for Markdown readers. Kinds capture and evidence (NyxAgentJson P3) render each section as a plain `## title` line without `---` rules and carry an empty trailer. Any table may carry `align` (its alignment row as written). Records alone may hold `code` blocks (verbatim fenced blocks) and `tight` sections; a record is byte-exact. JSON Schema does not express every rule; the two validators enforce these as well and are the normative check: a title, subheading, column name and cell is one line; a text block has no blank line and no line that starts a table, heading or rule (the line rules); a row has exactly the table's columns as keys; `align` has one cell per column; `code` blocks and `tight` appear only in records.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "kind",
+  "preamble",
+  "sections",
+  "trailer"
+ ],
+ "properties": {
+  "schema": {
+   "const": "nyx-order/v1"
+  },
+  "kind": {
+   "enum": [
+    "project_order",
+    "build_order",
+    "capture",
+    "evidence"
+   ]
+  },
+  "preamble": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/block"
+   }
+  },
+  "sections": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "title",
+     "blocks"
+    ],
+    "properties": {
+     "title": {
+      "type": "string",
+      "minLength": 1
+     },
+     "blocks": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/block"
+      }
+     },
+     "tight": {
+      "const": true,
+      "description": "records only: the heading follows the previous line without a blank line"
+     }
+    }
+   }
+  },
+  "trailer": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/block"
+   }
+  }
+ },
+ "$defs": {
+  "block": {
+   "type": "object",
+   "minProperties": 1,
+   "maxProperties": 2,
+   "properties": {
+    "tight": {
+     "const": true
+    },
+    "text": {
+     "type": "string"
+    },
+    "subheading": {
+     "type": "string"
+    },
+    "table": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "columns",
+      "rows"
+     ],
+     "properties": {
+      "columns": {
+       "type": "array",
+       "minItems": 1,
+       "uniqueItems": true,
+       "items": {
+        "type": "string"
+       }
+      },
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      },
+      "align": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^ *:?-+:? *$"
+       },
+       "description": "optional: the alignment row cells as written (default ':---' per column)"
+      }
+     }
+    },
+    "code": {
+     "type": "string",
+     "description": "records (capture, evidence) only: one fenced block, fence lines included, verbatim"
+    }
+   },
+   "oneOf": [
+    {
+     "required": [
+      "text"
+     ]
+    },
+    {
+     "required": [
+      "subheading"
+     ]
+    },
+    {
+     "required": [
+      "table"
+     ]
+    },
+    {
+     "required": [
+      "code"
+     ]
+    }
+   ],
+   "additionalProperties": false
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "enum": [
+       "capture",
+       "evidence"
+      ]
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "trailer": {
+      "maxItems": 0
+     }
+    }
+   }
+  }
+ ]
+}
