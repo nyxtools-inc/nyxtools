@@ -1,12 +1,10 @@
 # NyxTools.
 
-[Documentation](docs/README.md)
-
 ## Newest Release
 
 <!-- block:release-en -->
 
-[`release/20261214-533b6a2`](releases/release-20261214-533b6a2/README.md). Requirements: Node >=22.19.0, Python >=3.13; tested with Pi 1.10.0.
+[`release/20261214-533b6a2`](https://github.com/nyxtools-inc/nyxtools/releases/tag/release/20261214-533b6a2). Requirements: Node >=22.19.0, Python >=3.13; tested with Pi 1.10.0.
 
 | Package | Version | Download |
 |:---|:---|:---|
