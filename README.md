@@ -4,14 +4,14 @@
 
 <!-- block:release-en -->
 
-[`release/20261214-533b6a2`](https://github.com/nyxtools-inc/nyxtools/releases/tag/release/20261214-533b6a2). Requirements: Node >=22.19.0, Python >=3.13; tested with Pi 1.10.0.
+[`release/20261218-8e5cf8d`](https://github.com/nyxtools-inc/nyxtools/releases/tag/release/20261218-8e5cf8d). Requirements: Node >=22.19.0, Python >=3.13; tested with Pi 1.10.0.
 
 | Package | Version | Download |
 |:---|:---|:---|
-| Base `@nyxtools-inc/nyxtools-pi` | 1.0.186 | [nyxtools-inc-nyxtools-pi-1.0.186.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261214-533b6a2/nyxtools-inc-nyxtools-pi-1.0.186.tgz) |
-| ControlPlane `@nyxtools-inc/nyx-controlplane` | 1.1.104 | [nyxtools-inc-nyx-controlplane-1.1.104.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261214-533b6a2/nyxtools-inc-nyx-controlplane-1.1.104.tgz) |
-| Workflow `@nyxtools-inc/nyx-workflow` | 2.1.95 | [nyxtools-inc-nyx-workflow-2.1.95.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261214-533b6a2/nyxtools-inc-nyx-workflow-2.1.95.tgz) |
-| Checksums | | [SHA256SUMS](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261214-533b6a2/SHA256SUMS) |
+| Base `@nyxtools-inc/nyxtools-pi` | 1.0.196 | [nyxtools-inc-nyxtools-pi-1.0.196.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261218-8e5cf8d/nyxtools-inc-nyxtools-pi-1.0.196.tgz) |
+| ControlPlane `@nyxtools-inc/nyx-controlplane` | 2.0.3 | [nyxtools-inc-nyx-controlplane-2.0.3.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261218-8e5cf8d/nyxtools-inc-nyx-controlplane-2.0.3.tgz) |
+| Workflow `@nyxtools-inc/nyx-workflow` | 2.1.103 | [nyxtools-inc-nyx-workflow-2.1.103.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261218-8e5cf8d/nyxtools-inc-nyx-workflow-2.1.103.tgz) |
+| Checksums | | [SHA256SUMS](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261218-8e5cf8d/SHA256SUMS) |
 
 ## Quick start
 
