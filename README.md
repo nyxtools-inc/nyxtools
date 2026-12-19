@@ -1,48 +1,25 @@
 # NyxTools.
 
-## Newest Release
+PHILOSOPHY: FACTS ONLY. RESPONSIBILITY: STRUCTURE ONLY.\
+PURSUIT OF FUNCTIONAL INORGANIC BEAUTY VOID OF THEATRICS.
 
-<!-- block:release-en -->
+[Manifesto](MANIFESTO.md)
 
-[`release/20261218-8e5cf8d`](https://github.com/nyxtools-inc/nyxtools/releases/tag/release/20261218-8e5cf8d). Requirements: Node >=22.19.0, Python >=3.13; tested with Pi 1.10.0.
+## Products
 
-| Package | Version | Download |
+| Product | What it does | Explore |
 |:---|:---|:---|
-| Base `@nyxtools-inc/nyxtools-pi` | 1.0.196 | [nyxtools-inc-nyxtools-pi-1.0.196.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261218-8e5cf8d/nyxtools-inc-nyxtools-pi-1.0.196.tgz) |
-| ControlPlane `@nyxtools-inc/nyx-controlplane` | 2.0.3 | [nyxtools-inc-nyx-controlplane-2.0.3.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261218-8e5cf8d/nyxtools-inc-nyx-controlplane-2.0.3.tgz) |
-| Workflow `@nyxtools-inc/nyx-workflow` | 2.1.103 | [nyxtools-inc-nyx-workflow-2.1.103.tgz](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261218-8e5cf8d/nyxtools-inc-nyx-workflow-2.1.103.tgz) |
-| Checksums | | [SHA256SUMS](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261218-8e5cf8d/SHA256SUMS) |
+| [NyxTools-Pi](nyxtools-pi/README.md) | Resume conversations, choose extensions and follow a project through delivery. | [Quick start](nyxtools-pi/README.md#quick-start) · [Downloads](nyxtools-pi/README.md#download) |
+| **NyxTools-Rust** | A native agent environment independent of Pi. | In development |
+| **NyxTools-Apps** | Standalone applications for individual tasks. | No downloads here |
 
-## Quick start
+## Resources
 
-<!-- block:quickstart-en -->
-
-Install [Pi](https://pi.dev/) first. Download the three archives and `SHA256SUMS` into a new directory. In that directory, run **one** of these checks:
-
-```sh
-shasum -a 256 -c SHA256SUMS
-sha256sum -c SHA256SUMS
-```
-
-If the checksums match, install in this order and keep the extracted directories:
-
-```sh
-mkdir nyxtools-pi && tar -xzf nyxtools-inc-nyxtools-pi-*.tgz -C nyxtools-pi --strip-components=1
-pi install "$PWD/nyxtools-pi"
-nyxtools-pi/bin/nyx-pi install --source "$PWD/nyxtools-pi"
-mkdir nyx-workflow && tar -xzf nyxtools-inc-nyx-workflow-*.tgz -C nyx-workflow --strip-components=1
-pi install "$PWD/nyx-workflow"
-nyx-workflow/bin/nyx-workflow install --source "$PWD/nyx-workflow"
-mkdir nyx-controlplane && tar -xzf nyxtools-inc-nyx-controlplane-*.tgz -C nyx-controlplane --strip-components=1
-pi install "$PWD/nyx-controlplane"
-nyx-controlplane/bin/nyx-controlplane install --source "$PWD/nyx-controlplane"
-```
-
-Check each package with `nyx-pi doctor`, `nyx-workflow doctor` and `nyx-controlplane doctor`. Start a session with `nyx-pi`.
+[Pi documentation](nyxtools-pi/packages/README.md) · [Skills](nyxtools-pi/skills/README.md) · [Templates](nyxtools-pi/templates/README.md)
 
 ## Licence
 
-NyxTools's own code is licensed under the Apache License 2.0. See `LICENSE` for the terms. Redistributed third-party material retains its own terms; see each package's `THIRD_PARTY_NOTICES.md`.
+NyxTools code is licensed under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Third-party terms are listed in each package’s `THIRD_PARTY_NOTICES.md`.
 
 ---
 
