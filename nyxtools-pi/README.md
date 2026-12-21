@@ -25,17 +25,17 @@ Use **Base** to start Pi and manage extensions. Add **Workflow** for project gui
 
 <!-- block:release-en -->
 
-[`release/20261219-b1958e0`](https://github.com/nyxtools-inc/nyxtools/releases/tag/release/20261219-b1958e0)
+[`release/20261221-a9b88d5`](https://github.com/nyxtools-inc/nyxtools/releases/tag/release/20261221-a9b88d5)
 
 | Package | Version | Built (UTC) | Download | Reference |
 |:---|:---|:---|:---|:---|
-| [Base](packages/nyxtools-pi/README.md) | 1.0.197 | 2026-12-19 | [`nyxtools-inc-nyxtools-pi-1.0.197.tgz`](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261219-b1958e0/nyxtools-inc-nyxtools-pi-1.0.197.tgz) | [Runbook](packages/nyxtools-pi/RUNBOOK.md) |
-| [Workflow](packages/nyx-workflow/README.md) | 2.1.104 | 2026-12-19 | [`nyxtools-inc-nyx-workflow-2.1.104.tgz`](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261219-b1958e0/nyxtools-inc-nyx-workflow-2.1.104.tgz) | [Runbook](packages/nyx-workflow/RUNBOOK.md) |
-| [ControlPlane](packages/nyx-controlplane/README.md) | 2.0.4 | 2026-12-19 | [`nyxtools-inc-nyx-controlplane-2.0.4.tgz`](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261219-b1958e0/nyxtools-inc-nyx-controlplane-2.0.4.tgz) | [Runbook](packages/nyx-controlplane/RUNBOOK.md) |
+| [Base](packages/nyxtools-pi/README.md) | 1.0.204 | 2026-12-21 | [`nyxtools-inc-nyxtools-pi-1.0.204.tgz`](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261221-a9b88d5/nyxtools-inc-nyxtools-pi-1.0.204.tgz) | [Runbook](packages/nyxtools-pi/RUNBOOK.md) |
+| [Workflow](packages/nyx-workflow/README.md) | 2.1.109 | 2026-12-21 | [`nyxtools-inc-nyx-workflow-2.1.109.tgz`](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261221-a9b88d5/nyxtools-inc-nyx-workflow-2.1.109.tgz) | [Runbook](packages/nyx-workflow/RUNBOOK.md) |
+| [ControlPlane](packages/nyx-controlplane/README.md) | 2.0.5 | 2026-12-21 | [`nyxtools-inc-nyx-controlplane-2.0.5.tgz`](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261221-a9b88d5/nyxtools-inc-nyx-controlplane-2.0.5.tgz) | [Runbook](packages/nyx-controlplane/RUNBOOK.md) |
 
 - **Requirements** — Pi, Node.js >=22.19.0 with built-in SQLite and Python >=3.13. Clean installation checked with Pi 1.10.0.
-- **Complete packages** — [`SHA256SUMS`](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261219-b1958e0/SHA256SUMS) covers the three archives above.
-- **Separate units** — [`UNITS.SHA256SUMS`](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261219-b1958e0/UNITS.SHA256SUMS) covers 21 extensions and 23 Skills. For the steps below download only the three complete packages and `SHA256SUMS`.
+- **Complete packages** — [`SHA256SUMS`](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261221-a9b88d5/SHA256SUMS) covers the three archives above.
+- **Separate units** — [`UNITS.SHA256SUMS`](https://github.com/nyxtools-inc/nyxtools/releases/download/release/20261221-a9b88d5/UNITS.SHA256SUMS) covers 21 extensions and 23 Skills. For the steps below download only the three complete packages and `SHA256SUMS`.
 
 ## Install all three
 
