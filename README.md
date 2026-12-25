@@ -23,4 +23,4 @@ NyxTools code is licensed under the Apache License 2.0. See [LICENSE](LICENSE) a
 
 ---
 
-NyxTools. and the N logo are registered trademarks in Japan (Registration Nos. 7081348 and 7081347). The Apache License 2.0 does not grant permission to use them (section 6).
+NyxTools. and the N logo are registered trademarks in Japan (Registration Nos. 7081348 and 7081347). The Apache License 2.0 (section 6) does not grant permission to use these marks except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
